@@ -904,7 +904,7 @@ pub async fn my_visits(pool: &MySqlPool, ustadz_id: i64) -> Result<MyVisitsOut, 
         requester: RequesterOut { user_id: r.7, full_name: r.8, rating_avg: r.9, rating_count: r.10 },
     }).collect();
     let rows2: Vec<(i64,)> = sqlx::query_as(
-        "SELECT id FROM ustadz_visits WHERE ustadz_id = ? AND status = 'CONFIRMED' ORDER BY scheduled_at ASC LIMIT 50")
+        "SELECT id FROM ustadz_visits WHERE ustadz_id = ? AND status IN ('CONFIRMED','IN_PROGRESS') ORDER BY scheduled_at ASC LIMIT 50")
         .bind(ustadz_id).fetch_all(pool).await.map_err(dberr)?;
     let mut upcoming = Vec::new();
     for (id,) in rows2 {
